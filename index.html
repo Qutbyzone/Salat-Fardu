@@ -3,469 +3,732 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Belajar Seru Mengenal Salat Fardu</title>
-  
+  <title>Mengenal Salat Fardu</title>
+
+<!-- Favicon aplikasi (simpan favicon.png di assets/images/) -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Custom 3D Styling -->
-  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Custom Styling (Seluruh gambar & ikon berada di folder assets/images/) -->
+  <link rel="stylesheet" href="css/style.css?v=20261220-goldfix">
 </head>
 <body>
 
-  <!-- Main 16:9 Screen Container -->
-  <div class="screen-container">
+  <main class="screen-container">
 
-    <!-- ==================== 1. COVER / THUMBNAIL SCREEN (16:9 FULL COVER) ==================== -->
-    <div id="screen-cover" class="screen-view active flex flex-col justify-between items-center text-center relative overflow-hidden">
-      <!-- Fullscreen 16:9 Mosque Cover Background -->
-      <img src="assets/images/cover-masjid.jpg" alt="Cover Masjid 16:9" class="absolute inset-0 w-full h-full object-cover">
-      
-      <!-- Gentle gradient overlay to guarantee text legibility -->
-      <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-black/35 pointer-events-none"></div>
+    <!-- ==================== 1. COVER / HALAMAN AWAL ==================== -->
+    <section id="screen-cover" class="screen-view active flex flex-col justify-between items-center text-center overflow-hidden" aria-label="Halaman Awal Mari Mengenal Salat Fardu">
+      <img src="assets/images/cover-masjid.png" alt="Latar halaman masjid dengan Ahmad dan Fatimah" class="absolute inset-0 w-full h-full object-cover object-center">
 
-      <!-- Center Title & Mascots -->
-      <div class="z-10 flex flex-col items-center my-auto px-4 max-w-3xl">
-        <h1 class="text-3xl md:text-5xl font-black text-white tracking-wide drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]">
-          Belajar Seru Mengenal Salat Fardu
-        </h1>
-        <p class="text-amber-200 text-sm md:text-lg font-bold mt-2 drop-shadow-md max-w-xl">
-          Hai teman-teman! Yuk, berpetualang mengenal lima waktu sholat fardu dan jumlah rakaatnya!
-        </p>
-
-        <!-- 3D Mascots Preview -->
-        <div class="flex items-center justify-center gap-6 mt-4">
-          <div class="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white shadow-2xl anim-float bg-sky-100">
-            <img src="assets/images/avatar-ahmad.jpg" alt="Ahmad" class="w-full h-full object-cover">
-          </div>
-          <div class="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white shadow-2xl anim-float bg-pink-100" style="animation-delay: 0.6s;">
-            <img src="assets/images/avatar-fatimah.jpg" alt="Fatimah" class="w-full h-full object-cover">
-          </div>
-        </div>
-      </div>
-
-      <!-- Start Action Button -->
-      <div class="z-10 mb-6 flex flex-col items-center">
-        <button id="btn-cover-start" class="btn-3d btn-3d-yellow px-10 py-4 text-xl md:text-2xl anim-pulse shadow-2xl">
-          <span>🚀 Mulai Petualangan!</span>
-        </button>
-      </div>
-    </div>
+      <button type="button" id="btn-cover-start" class="btn-3d btn-3d-yellow cover-start-center px-12 py-5 text-xl md:text-3xl">
+        <span>Mulai Petualangan</span>
+      </button>
+    </section>
 
     <!-- ==================== 2. SCREEN LOGIN & PILIH AVATAR ==================== -->
-    <div id="screen-login" class="screen-view flex flex-col justify-between items-center bg-gradient-to-b from-amber-50 to-sky-100 p-5">
-      <!-- Top VO Bar -->
-      <div class="w-full flex justify-end">
-        <button class="btn-screen-vo btn-control-3d text-sm" title="Putar Suara Panduan">
-          🔊
-        </button>
-      </div>
+    <section id="screen-login" class="screen-view flex flex-col justify-between items-center" aria-hidden="true" inert aria-label="Pilih Karakter dan Nama Panggilan">
+      <div class="scene-arch" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-right" aria-hidden="true">
+      <div class="scene-carpet" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-right" aria-hidden="true">
 
-      <div class="card-3d max-w-lg w-full p-6 md:p-8 flex flex-col items-center text-center my-auto">
-        <span class="text-3xl">🌟</span>
-        <h2 class="text-2xl md:text-3xl font-black text-slate-800 mt-2">
-          Siapa Namamu, Sahabat pintar?
+      <header class="sub-topbar justify-end">
+        <div class="ctrl-tile-group">
+          <button type="button" class="btn-toggle-voice btn-control-3d" aria-label="Matikan suara penjelasan" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-suara-on.png" alt=""></span>
+            <span class="ctrl-label">Suara: Nyala</span>
+          </button>
+          <button type="button" class="btn-toggle-music btn-control-3d" aria-label="Matikan musik latar" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-musik-on.png" alt=""></span>
+            <span class="ctrl-label">Musik: Nyala</span>
+          </button>
+          <button type="button" class="btn-open-info btn-control-3d" aria-label="Buka panduan, informasi kreator, tujuan pembelajaran, dan sumber aset">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-panduan.png" alt=""></span>
+            <span class="ctrl-label">Panduan</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="gold-panel relative z-10 max-w-lg w-full p-6 md:p-7 flex flex-col items-center text-center my-auto">
+        <h2 class="posture-title-pill text-xl md:text-2xl">
+          Siapa Nama Panggilanmu?
         </h2>
-        <p class="text-slate-600 text-xs md:text-sm mt-1">
-          Pilih karakter favoritmu dan ketik namamu agar skormu tercatat ya!
+        <p class="text-slate-700 text-xs md:text-sm font-semibold mt-2">
+          Pilih karakter dan ketik nama panggilan.
         </p>
 
-        <!-- 4 Avatar Choices -->
-        <div class="grid grid-cols-4 gap-3 md:gap-4 my-5 w-full">
-          <div class="avatar-choice p-2 rounded-2xl border-2 border-slate-200 cursor-pointer transition-all ring-4 ring-amber-400 scale-105 bg-amber-100 flex flex-col items-center" data-avatar="assets/images/avatar-ahmad.jpg">
-            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-white shadow">
-              <img src="assets/images/avatar-ahmad.jpg" alt="Ahmad" class="w-full h-full object-cover">
+        <div class="grid grid-cols-4 gap-3 my-5 w-full" role="group" aria-label="Pilihan karakter">
+          <button type="button" class="avatar-choice is-selected p-2 flex flex-col items-center" data-avatar="assets/images/avatar-ahmad.png" aria-pressed="true" aria-label="Pilih karakter Ahmad">
+            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-white">
+              <img src="assets/images/avatar-ahmad.png" alt="Ahmad" class="w-full h-full object-cover">
             </div>
-            <span class="text-xs font-bold text-slate-700 mt-1">Ahmad</span>
-          </div>
-          <div class="avatar-choice p-2 rounded-2xl border-2 border-slate-200 cursor-pointer transition-all hover:bg-slate-50 flex flex-col items-center" data-avatar="assets/images/avatar-fatimah.jpg">
-            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-white shadow">
-              <img src="assets/images/avatar-fatimah.jpg" alt="Fatimah" class="w-full h-full object-cover">
+            <span class="text-xs font-bold text-slate-900 mt-1">Ahmad</span>
+          </button>
+          <button type="button" class="avatar-choice p-2 flex flex-col items-center" data-avatar="assets/images/avatar-fatimah.png" aria-pressed="false" aria-label="Pilih karakter Fatimah">
+            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-white">
+              <img src="assets/images/avatar-fatimah.png" alt="Fatimah" class="w-full h-full object-cover">
             </div>
-            <span class="text-xs font-bold text-slate-700 mt-1">Fatimah</span>
-          </div>
-          <div class="avatar-choice p-2 rounded-2xl border-2 border-slate-200 cursor-pointer transition-all hover:bg-slate-50 flex flex-col items-center" data-avatar="assets/images/avatar-ali.jpg">
-            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-white shadow">
-              <img src="assets/images/avatar-ali.jpg" alt="Ali" class="w-full h-full object-cover">
+            <span class="text-xs font-bold text-slate-900 mt-1">Fatimah</span>
+          </button>
+          <button type="button" class="avatar-choice p-2 flex flex-col items-center" data-avatar="assets/images/avatar-ali.png" aria-pressed="false" aria-label="Pilih karakter Ali">
+            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-white">
+              <img src="assets/images/avatar-ali.png" alt="Ali" class="w-full h-full object-cover">
             </div>
-            <span class="text-xs font-bold text-slate-700 mt-1">Ali</span>
-          </div>
-          <div class="avatar-choice p-2 rounded-2xl border-2 border-slate-200 cursor-pointer transition-all hover:bg-slate-50 flex flex-col items-center" data-avatar="assets/images/avatar-aisyah.jpg">
-            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-white shadow">
-              <img src="assets/images/avatar-aisyah.jpg" alt="Aisyah" class="w-full h-full object-cover">
+            <span class="text-xs font-bold text-slate-900 mt-1">Ali</span>
+          </button>
+          <button type="button" class="avatar-choice p-2 flex flex-col items-center" data-avatar="assets/images/avatar-aisyah.png" aria-pressed="false" aria-label="Pilih karakter Aisyah">
+            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-white">
+              <img src="assets/images/avatar-aisyah.png" alt="Aisyah" class="w-full h-full object-cover">
             </div>
-            <span class="text-xs font-bold text-slate-700 mt-1">Aisyah</span>
-          </div>
+            <span class="text-xs font-bold text-slate-900 mt-1">Aisyah</span>
+          </button>
         </div>
 
-        <!-- Name Input Field -->
-        <div class="w-full mb-5">
-          <input type="text" id="input-student-name" maxlength="18" placeholder="Ketik nama panggilanmu di sini..." class="w-full text-center py-3 px-4 text-lg font-bold text-slate-800 bg-slate-50 border-2 border-slate-300 rounded-2xl focus:outline-none focus:border-sky-500 focus:bg-white transition-all shadow-inner">
+        <div class="w-full mb-4">
+          <label for="input-student-name" class="sr-only">Nama panggilan</label>
+          <input type="text" id="input-student-name" maxlength="18" autocomplete="off" aria-describedby="login-error" placeholder="Ketik nama panggilanmu..." class="w-full text-center py-3 px-4 text-lg font-bold text-slate-900 bg-sky-50 border-2 border-sky-300 rounded-full focus:border-sky-600 focus:bg-white transition-colors">
+          <p id="login-error" role="alert" class="hidden text-xs font-bold text-rose-700 mt-1.5"></p>
         </div>
 
-        <!-- Submit Button -->
-        <button id="btn-login-submit" class="btn-3d btn-3d-green w-full py-3.5 text-lg">
-          <span>Ayo Masuk ke Ruang Belajar! ✨</span>
+        <button type="button" id="btn-login-submit" class="btn-3d btn-3d-green w-full py-3.5 text-lg">
+          <span>Masuk ke Ruang Belajar</span>
         </button>
       </div>
+      <div class="h-1"></div>
+    </section>
 
-      <div class="h-4"></div>
-    </div>
+    <!-- ==================== 3. SCREEN BERANDA (MENU UTAMA — 6 ASET TERPISAH) ==================== -->
+    <section id="screen-home" class="screen-view flex flex-col justify-between" aria-hidden="true" inert aria-label="Beranda Menu Utama">
+      <div class="scene-arch" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-right" aria-hidden="true">
+      <div class="scene-carpet" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-right" aria-hidden="true">
 
-    <!-- ==================== 3. SCREEN BERANDA (MAIN MENU) ==================== -->
-    <div id="screen-home" class="screen-view flex flex-col justify-between bg-gradient-to-b from-sky-50 via-white to-amber-50 p-5 md:p-6">
-      <!-- Top Navigation Bar -->
-      <div class="flex items-center justify-between w-full border-b pb-3 border-slate-200">
-        <!-- Student Identity Greeting -->
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-sky-400 bg-white shadow">
-            <img id="home-avatar-img" src="assets/images/avatar-ahmad.jpg" alt="Avatar" class="w-full h-full object-cover">
-          </div>
-          <div>
-            <span class="text-xs font-semibold text-slate-500 block">Selamat Belajar</span>
-            <span id="home-student-name" class="text-lg md:text-xl font-black text-sky-900 block">Murid Hebat</span>
+      <header class="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 items-center gap-3">
+        <!-- Left: Overlapping Avatar Greeting Pill -->
+        <div class="md:col-span-3 flex justify-center md:justify-start pl-2">
+          <div class="home-greeting-pill">
+            <div class="home-greeting-avatar">
+              <img id="home-avatar-img" src="assets/images/avatar-ahmad.png" alt="Avatar murid" class="w-full h-full object-cover">
+            </div>
+            <div class="min-w-0 text-left">
+              <span class="text-[11px] font-bold text-slate-600 block leading-tight">Selamat Belajar</span>
+              <span id="home-student-name" class="text-base md:text-lg font-black text-slate-900 block truncate max-w-[140px]">Murid Hebat</span>
+            </div>
           </div>
         </div>
 
-        <!-- Right Side Control Buttons: Tombol Info di POJOK PALING KANAN -->
-        <div class="flex items-center gap-2">
-          <!-- Voice Over Replay -->
-          <button class="btn-screen-vo btn-control-3d text-sm" title="Putar Suara Panduan">
-            🔊
+        <!-- Center: Ornate Blue-Gold Crest Banner -->
+        <div class="md:col-span-6 home-crest-wrap">
+          <div class="home-crest-banner">
+            <span class="home-crest-top">Mengenal</span>
+            <h2 class="home-crest-main m-0">Salat Fardu</h2>
+          </div>
+          <p class="home-subtitle-ribbon">
+            Pilih salah satu kegiatan belajar atau permainan di bawah ini.
+          </p>
+        </div>
+
+        <!-- Right: 3 Replaceable Control Tiles -->
+        <div class="md:col-span-3 ctrl-tile-group justify-center md:justify-end">
+          <button type="button" class="btn-toggle-voice btn-control-3d" aria-label="Matikan suara penjelasan" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-suara-on.png" alt=""></span>
+            <span class="ctrl-label">Suara: Nyala</span>
           </button>
-          <!-- Tombol Audio Mute / Unmute -->
-          <button id="btn-toggle-audio" title="Matikan/Nyalakan Suara" class="btn-control-3d text-lg">
-            🔔
+          <button type="button" class="btn-toggle-music btn-control-3d" aria-label="Matikan musik latar" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-musik-on.png" alt=""></span>
+            <span class="ctrl-label">Musik: Nyala</span>
           </button>
-          <!-- Tombol (i) Informasi Kreator & Tujuan Pembelajaran di POJOK PALING KANAN -->
-          <button id="btn-creator-info" title="Informasi Kreator & Tujuan Pembelajaran" class="btn-control-3d text-sky-700 bg-sky-100 hover:bg-sky-200 font-extrabold text-lg border-2 border-sky-300 shadow-md">
-            i
+          <button type="button" id="btn-creator-info" class="btn-open-info btn-control-3d" aria-label="Buka panduan, tujuan pembelajaran, dan sumber aset">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-panduan.png" alt=""></span>
+            <span class="ctrl-label">Panduan</span>
           </button>
         </div>
+      </header>
+
+      <!-- 6 Menu Cards — Masing-masing memakai file aset terpisah di assets/images/menus/ -->
+      <div class="home-menu-grid my-auto py-2">
+        <button type="button" id="menu-card-eksplorasi" class="home-menu-card theme-salat">
+          <span class="home-card-badge" aria-hidden="true">1</span>
+          <div class="home-card-art">
+            <img src="assets/images/menus/menu-mengenal-lima-salat.png" alt="Ikon Mengenal 5 Salat">
+          </div>
+          <div class="home-card-text">
+            <span class="home-card-title">Mengenal<br>5 Salat</span>
+            <span class="home-card-sub">Waktu dan jumlah rakaat</span>
+          </div>
+        </button>
+
+        <button type="button" id="menu-card-gerakan" class="home-menu-card theme-gerakan">
+          <span class="home-card-badge" aria-hidden="true">2</span>
+          <div class="home-card-art">
+            <img src="assets/images/menus/menu-jelajah-gerakan.jpg" alt="Ikon Jelajah Gerakan" class="blend-white">
+          </div>
+          <div class="home-card-text">
+            <span class="home-card-title">Jelajah<br>Gerakan</span>
+            <span class="home-card-sub">Kenali tiap gerakan salat</span>
+          </div>
+        </button>
+
+        <button type="button" id="menu-card-bacaan" class="home-menu-card theme-bacaan">
+          <span class="home-card-badge" aria-hidden="true">3</span>
+          <div class="home-card-art">
+            <img src="assets/images/menus/menu-kenali-bacaan.png" alt="Ikon Kenali Bacaan">
+          </div>
+          <div class="home-card-text">
+            <span class="home-card-title">Kenali<br>Bacaan</span>
+            <span class="home-card-sub">Latihan per potongan</span>
+          </div>
+        </button>
+
+        <button type="button" id="menu-card-urutan" class="home-menu-card theme-urutan">
+          <span class="home-card-badge" aria-hidden="true">4</span>
+          <div class="home-card-art">
+            <img src="assets/images/menus/menu-susun-gerakan.png" alt="Ikon Susun Gerakan">
+          </div>
+          <div class="home-card-text">
+            <span class="home-card-title">Susun<br>Gerakan</span>
+            <span class="home-card-sub">Urutkan gerakan salat</span>
+          </div>
+        </button>
+
+        <button type="button" id="menu-card-pairing" class="home-menu-card theme-pairing">
+          <span class="home-card-badge" aria-hidden="true">5</span>
+          <div class="home-card-art">
+            <img src="assets/images/menus/menu-pasangkan-rakaat.png" alt="Ikon Pasangkan Rakaat">
+          </div>
+          <div class="home-card-text">
+            <span class="home-card-title">Pasangkan<br>Rakaat</span>
+            <span class="home-card-sub">Cocokkan salat dan rakaat</span>
+          </div>
+        </button>
+
+        <button type="button" id="menu-card-kuis" class="home-menu-card theme-kuis">
+          <span class="home-card-badge" aria-hidden="true">6</span>
+          <div class="home-card-art">
+            <img src="assets/images/menus/menu-kuis-bintang.png" alt="Ikon Kuis Bintang">
+          </div>
+          <div class="home-card-text">
+            <span class="home-card-title">Kuis<br>Bintang</span>
+            <span class="home-card-sub">5 soal uji pengetahuan</span>
+          </div>
+        </button>
       </div>
-
-      <!-- Menu Grid Title -->
-      <div class="text-center my-2">
-        <h2 class="text-xl md:text-2xl font-black text-slate-800">
-          Pilih Petualangan Serumu!
-        </h2>
-        <p class="text-xs md:text-sm text-slate-600 font-medium">
-          Sentuh salah satu kotak di bawah untuk mulai bermain dan belajar.
-        </p>
-      </div>
-
-      <!-- Enam menu utama -->
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 my-auto menu-grid">
-        <div id="menu-card-eksplorasi" class="card-3d p-3 flex flex-col items-center text-center bg-gradient-to-b from-sky-50 to-white border-2 border-sky-200"><div class="w-12 h-12 rounded-2xl bg-sky-400 text-white flex items-center justify-center text-2xl shadow-md mb-1">🕌</div><h3 class="font-extrabold text-slate-800 text-sm md:text-base">Mengenal 5 Salat</h3><p class="text-xs text-slate-500 mt-1">Waktu dan jumlah rakaat</p></div>
-        <div id="menu-card-gerakan" class="card-3d p-3 flex flex-col items-center text-center bg-gradient-to-b from-violet-50 to-white border-2 border-violet-200"><div class="w-12 h-12 rounded-2xl bg-violet-400 text-white flex items-center justify-center text-2xl shadow-md mb-1">🧎</div><h3 class="font-extrabold text-slate-800 text-sm md:text-base">Jelajah Gerakan</h3><p class="text-xs text-slate-500 mt-1">Kenali setiap gerakan salat</p></div>
-        <div id="menu-card-bacaan" class="card-3d p-3 flex flex-col items-center text-center bg-gradient-to-b from-cyan-50 to-white border-2 border-cyan-200"><div class="w-12 h-12 rounded-2xl bg-cyan-500 text-white flex items-center justify-center text-2xl shadow-md mb-1">📖</div><h3 class="font-extrabold text-slate-800 text-sm md:text-base">Kenali Bacaan</h3><p class="text-xs text-slate-500 mt-1">Arab, latin dan terjemah</p></div>
-        <div id="menu-card-urutan" class="card-3d p-3 flex flex-col items-center text-center bg-gradient-to-b from-emerald-50 to-white border-2 border-emerald-200"><div class="w-12 h-12 rounded-2xl bg-emerald-400 text-white flex items-center justify-center text-2xl shadow-md mb-1">🧩</div><h3 class="font-extrabold text-slate-800 text-sm md:text-base">Susun Gerakan</h3><p class="text-xs text-slate-500 mt-1">Susun urutan gerakan salat</p></div>
-        <div id="menu-card-pairing" class="card-3d p-3 flex flex-col items-center text-center bg-gradient-to-b from-amber-50 to-white border-2 border-amber-200"><div class="w-12 h-12 rounded-2xl bg-amber-400 text-white flex items-center justify-center text-2xl shadow-md mb-1">🔢</div><h3 class="font-extrabold text-slate-800 text-sm md:text-base">Pasangkan Rakaat</h3><p class="text-xs text-slate-500 mt-1">Cocokkan salat dan rakaat</p></div>
-        <div id="menu-card-kuis" class="card-3d p-3 flex flex-col items-center text-center bg-gradient-to-b from-rose-50 to-white border-2 border-rose-200"><div class="w-12 h-12 rounded-2xl bg-rose-400 text-white flex items-center justify-center text-2xl shadow-md mb-1">⭐</div><h3 class="font-extrabold text-slate-800 text-sm md:text-base">Kuis Bintang</h3><p class="text-xs text-slate-500 mt-1">Uji pengetahuanmu</p></div>
-      </div>
-
-
-    </div>
+    </section>
 
     <!-- ==================== 4. SCREEN EKSPLORASI 5 WAKTU SALAT ==================== -->
-    <div id="screen-eksplorasi" class="screen-view flex flex-col justify-between bg-sky-50 p-5">
-      <!-- Header -->
-      <div class="flex items-center justify-between pb-3 border-b border-sky-200">
-        <button class="btn-back-to-home btn-3d btn-3d-blue py-2 px-4 text-sm">
-          ← Kembali
-        </button>
-        <h2 class="text-xl font-black text-sky-950">Mengenal 5 Salat Fardu</h2>
-        <button class="btn-screen-vo btn-control-3d text-sm" title="Putar Suara Panduan">
-          🔊
-        </button>
-      </div>
+    <section id="screen-eksplorasi" class="screen-view flex flex-col justify-between" aria-hidden="true" inert aria-label="Mengenal 5 Salat Fardu">
+      <div class="scene-arch" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-right" aria-hidden="true">
+      <div class="scene-carpet" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-right" aria-hidden="true">
 
-      <!-- Main Layout -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 my-auto items-center">
-        <!-- Left Buttons (5 Prayers) -->
-        <div id="salat-cards-list" class="md:col-span-4 flex flex-col gap-2">
-          <!-- Populated by JS -->
+      <header class="sub-topbar">
+        <button type="button" class="btn-back-to-home btn-beranda-pill">
+          <img src="assets/images/icons/icon-beranda.png" alt=""><span>Beranda</span>
+        </button>
+        <h2 class="sub-title-crest m-0">Mengenal <span class="gold-accent">5 Salat Fardu</span></h2>
+        <div class="ctrl-tile-group">
+          <button type="button" class="btn-toggle-voice btn-control-3d" aria-label="Matikan suara penjelasan" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-suara-on.png" alt=""></span>
+            <span class="ctrl-label">Suara: Nyala</span>
+          </button>
+          <button type="button" class="btn-toggle-music btn-control-3d" aria-label="Matikan musik latar" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-musik-on.png" alt=""></span>
+            <span class="ctrl-label">Musik: Nyala</span>
+          </button>
+          <button type="button" class="btn-open-info btn-control-3d" aria-label="Buka panduan dan informasi">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-panduan.png" alt=""></span>
+            <span class="ctrl-label">Panduan</span>
+          </button>
         </div>
+      </header>
 
-        <!-- Right 3D Visual Card -->
-        <div class="md:col-span-8 card-3d p-5 flex flex-col md:flex-row items-center gap-5 bg-white border-2 border-sky-200">
-          <div class="w-full md:w-1/2 h-48 md:h-56 rounded-2xl overflow-hidden border-2 border-slate-100 shadow-inner flex items-center justify-center bg-sky-100">
-            <img id="eksplorasi-img" src="assets/images/visual-salat-subuh.jpg" alt="Visual Salat" class="w-full h-full object-cover">
+      <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 my-auto items-center max-w-6xl mx-auto w-full">
+        <div id="salat-cards-list" class="md:col-span-4 flex flex-col gap-2.5" role="group" aria-label="Daftar lima salat fardu"></div>
+
+        <div class="md:col-span-8 gold-panel p-5 flex flex-col md:flex-row items-center gap-5">
+          <div class="w-full md:w-[54%] h-52 md:h-72 rounded-2xl overflow-hidden border-2 border-amber-200 flex items-center justify-center bg-sky-50">
+            <img id="eksplorasi-img" src="assets/images/visual-salat-subuh.jpg" alt="Ilustrasi waktu Salat Subuh" class="w-full h-full object-cover">
           </div>
-          <div class="w-full md:w-1/2 flex flex-col gap-2 text-left">
-            <span id="eksplorasi-rakaat" class="inline-block px-3 py-1 bg-amber-400 text-amber-900 font-extrabold text-sm rounded-full w-max shadow-sm">
+          <div class="w-full md:w-[46%] flex flex-col gap-2.5 text-left">
+            <span id="eksplorasi-rakaat" class="inline-block px-4 py-1 bg-amber-300 text-amber-950 border-2 border-amber-400 font-black text-sm rounded-full w-max shadow-sm">
               2 Rakaat
             </span>
-            <h3 id="eksplorasi-title" class="text-2xl font-black text-slate-800">
+            <h3 id="eksplorasi-title" class="text-2xl md:text-3xl font-black text-slate-900">
               Salat Subuh
             </h3>
-            <p id="eksplorasi-time" class="text-sm font-semibold text-sky-700">
-              Saat fajar terbit di pagi hari
+            <p id="eksplorasi-time" class="text-sm md:text-base font-extrabold text-sky-800 leading-snug">
+              Saat fajar terbit di pagi hari hingga sebelum matahari terbit
             </p>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Salat fardu adalah ibadah wajib yang dikerjakan setiap hari oleh umat Islam. Mari kita dirikan salat dengan khusyuk dan tepat waktu ya!
+            <p id="eksplorasi-desc" class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+              Salat Subuh dikerjakan saat fajar terbit di pagi hari, berjumlah 2 rakaat.
             </p>
-            <button onclick="GamesMaster.speakSelectedPrayer()" class="btn-3d btn-3d-yellow py-2 px-4 text-xs font-bold w-max mt-2">
-              🔊 Dengarkan Penjelasan
+            <button type="button" onclick="GamesMaster.speakSelectedPrayer()" class="btn-3d btn-3d-yellow py-2.5 px-5 text-sm md:text-base w-max mt-1">
+              <img src="assets/images/icons/icon-play-audio.png" alt="" class="btn-icon-img"><span>Dengar Penjelasan</span>
             </button>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Footer Note -->
-      <div class="text-center text-xs text-slate-500 font-bold">
-        🔊 Ketuk setiap nama salat untuk melihat gambar dan mendengarkan suaranya!
-      </div>
-    </div>
+    <!-- ==================== 5. SCREEN JELAJAH GERAKAN SALAT ==================== -->
+    <section id="screen-gerakan" class="screen-view flex flex-col justify-between gap-3" aria-hidden="true" inert aria-label="Jelajah Gerakan Salat">
+      <div class="scene-arch" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-right" aria-hidden="true">
+      <div class="scene-carpet" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-right" aria-hidden="true">
 
-    <!-- Jelajah Gerakan Salat -->
-    <div id="screen-gerakan" class="screen-view p-4 md:p-5">
-      <div class="flex items-center justify-between pb-3 border-b border-violet-200"><button class="btn-back-to-home btn-3d btn-3d-blue py-2 px-4 text-sm">← Kembali</button><h2 class="text-lg md:text-xl font-black text-violet-950">Jelajah Gerakan Salat</h2><button class="btn-screen-vo btn-control-3d text-sm">🔊</button></div>
-      <div class="grid grid-cols-3 md:grid-cols-5 gap-2 py-3" id="posture-buttons"></div>
-      <div class="card-3d bg-white/95 border-2 border-violet-200 p-3 md:p-4 flex flex-col md:flex-row gap-4 items-center my-auto">
-        <img id="posture-image" src="assets/images/gerakan-berdiri-tegak.jpg" alt="Gerakan salat" class="w-full md:w-1/2 h-44 md:h-64 object-contain rounded-xl bg-violet-50">
-        <div class="text-center md:text-left"><h3 id="posture-title" class="text-xl md:text-2xl font-black text-violet-900">Berdiri Tegak</h3><p id="posture-description" class="text-sm md:text-base text-slate-700 mt-2">Berdiri tegak menghadap kiblat dengan tenang dan pandangan ke tempat sujud.</p><button id="posture-speak" class="btn-3d btn-3d-yellow px-5 py-2 mt-3">🔊 Dengarkan Penjelasan</button></div>
-      </div>
-    </div>
-
-    <!-- Kenali Bacaan Salat -->
-    <div id="screen-bacaan" class="screen-view p-4 md:p-5">
-      <div class="flex items-center justify-between pb-3 border-b border-cyan-200"><button class="btn-back-to-home btn-3d btn-3d-blue py-2 px-4 text-sm">← Kembali</button><h2 class="text-lg md:text-xl font-black text-cyan-950">Kenali Bacaan Salat</h2><button class="btn-screen-vo btn-control-3d text-sm">🔊</button></div>
-      <div id="reading-buttons" class="grid grid-cols-3 md:grid-cols-5 gap-2 py-3"></div>
-      <div class="card-3d bg-white/95 border-2 border-cyan-200 p-3 md:p-4 my-auto overflow-y-auto reading-card">
-        <h3 id="reading-title" class="text-lg md:text-xl font-black text-cyan-900 mb-2">Takbiratul Ihram</h3>
-        <div class="space-y-2"><section class="bg-cyan-50 rounded-xl p-3"><div class="text-xs font-bold text-cyan-800 mb-1">ARAB</div><p id="reading-arabic" dir="rtl" lang="ar" class="arabic-text text-right text-2xl md:text-3xl leading-loose">اللّٰهُ أَكْبَرُ</p></section>
-        <section class="bg-amber-50 rounded-xl p-3"><div class="text-xs font-bold text-amber-800 mb-1">LATIN</div><p id="reading-latin" class="text-sm md:text-base font-semibold text-slate-800">Allāhu akbar.</p></section>
-        <section class="bg-emerald-50 rounded-xl p-3"><div class="text-xs font-bold text-emerald-800 mb-1">ARTI</div><p id="reading-meaning" class="text-sm md:text-base text-slate-700">Allah Mahabesar.</p></section></div>
-        <button id="reading-speak" class="btn-3d btn-3d-yellow px-5 py-2 mt-3">🔊 Dengarkan Bacaan</button>
-      </div>
-    </div>
-
-    <!-- ==================== 5. SCREEN GAME PASANGKAN RAKAAT ==================== -->
-    <div id="screen-pairing" class="screen-view flex flex-col justify-between bg-amber-50 p-5">
-      <div class="flex items-center justify-between pb-3 border-b border-amber-200">
-        <button class="btn-back-to-home btn-3d btn-3d-yellow py-2 px-4 text-sm">
-          ← Kembali
+      <header class="sub-topbar">
+        <button type="button" class="btn-back-to-home btn-beranda-pill">
+          <img src="assets/images/icons/icon-beranda.png" alt=""><span>Beranda</span>
         </button>
-        <h2 class="text-xl font-black text-amber-950">Pasangkan Jumlah Rakaat</h2>
-        <button class="btn-screen-vo btn-control-3d text-sm" title="Putar Suara Panduan">
-          🔊
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto items-center max-w-3xl mx-auto w-full">
-        <!-- Sisi Kiri: 5 Salat -->
-        <div id="pairing-prayers" class="flex flex-col gap-2.5">
-          <!-- Populated by JS -->
+        <h2 class="sub-title-crest m-0">Jelajah <span class="gold-accent">Gerakan Salat</span></h2>
+        <div class="ctrl-tile-group">
+          <button type="button" class="btn-toggle-voice btn-control-3d" aria-label="Matikan suara penjelasan" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-suara-on.png" alt=""></span>
+            <span class="ctrl-label">Suara: Nyala</span>
+          </button>
+          <button type="button" class="btn-toggle-music btn-control-3d" aria-label="Matikan musik latar" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-musik-on.png" alt=""></span>
+            <span class="ctrl-label">Musik: Nyala</span>
+          </button>
+          <button type="button" class="btn-open-info btn-control-3d" aria-label="Buka panduan dan informasi">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-panduan.png" alt=""></span>
+            <span class="ctrl-label">Panduan</span>
+          </button>
         </div>
+      </header>
 
-        <!-- Sisi Kanan: Pilihan Rakaat -->
-        <div class="flex flex-col gap-3">
-          <span class="text-xs font-bold text-slate-500 text-center uppercase tracking-wider">Ketuk Jumlah Rakaat:</span>
-          
-          <button onclick="GamesMaster.checkPairing(2, this)" class="btn-3d py-4 px-6 bg-gradient-to-r from-sky-400 to-sky-500 text-white rounded-2xl font-black text-xl shadow flex items-center justify-between border-2 border-sky-600 hover:scale-102">
+      <div id="posture-buttons" class="relative z-10 grid grid-cols-2 md:grid-cols-5 gap-2.5 max-w-6xl mx-auto w-full" role="group" aria-label="Pilihan sepuluh gerakan salat"></div>
+
+      <div class="relative z-10 gold-panel p-4 md:p-5 flex flex-col md:flex-row gap-5 items-center my-auto max-w-5xl mx-auto w-full flex-1 max-h-[58vh]">
+        <div class="w-full md:w-[44%] h-44 md:h-full max-h-72 rounded-2xl border-2 border-sky-200 bg-gradient-to-b from-sky-50 to-white flex items-center justify-center p-2 overflow-hidden">
+          <img id="posture-image" src="assets/images/gerakan/utama/utama-01-berdiri-tegak.jpg" alt="Ilustrasi gerakan Berdiri Tegak" class="max-w-full max-h-full object-contain mix-blend-multiply">
+        </div>
+        <div class="text-center md:text-left flex-1 flex flex-col gap-3 items-center md:items-start">
+          <h3 id="posture-title" class="posture-title-pill m-0">Berdiri Tegak</h3>
+          <p id="posture-description" class="text-sm md:text-lg text-slate-800 font-semibold leading-relaxed">
+            Berdiri tegak menghadap kiblat dengan tenang. Pandangan diarahkan ke tempat sujud dan tubuh siap melaksanakan salat.
+          </p>
+          <button type="button" id="posture-speak" class="btn-3d btn-3d-yellow px-5 py-2.5 text-sm md:text-base">
+            <img src="assets/images/icons/icon-play-audio.png" alt="" class="btn-icon-img"><span>Dengar Penjelasan</span>
+          </button>
+          <div class="tip-strip w-full text-left">
+            <img src="assets/images/icons/icon-bulb.png" alt="">
+            <span><strong>Pendampingan:</strong> Tirukan gerakan bersama guru atau orang tua. Bagi murid yang memiliki keterbatasan gerak, salat dapat disesuaikan dengan duduk atau sesuai kemampuan.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SCREEN KENALI BACAAN (ZERO SCROLL 16:9) ==================== -->
+    <section id="screen-bacaan" class="screen-view flex flex-col justify-between" aria-hidden="true" inert aria-label="Kenali Bacaan Salat">
+      <div class="scene-arch" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-right" aria-hidden="true">
+      <div class="scene-carpet" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-right" aria-hidden="true">
+
+      <header class="sub-topbar">
+        <button type="button" class="btn-back-to-home btn-beranda-pill">
+          <img src="assets/images/icons/icon-beranda.png" alt=""><span>Beranda</span>
+        </button>
+        <h2 class="sub-title-crest m-0">Kenali <span class="gold-accent">Bacaan Salat</span></h2>
+        <div class="ctrl-tile-group">
+          <button type="button" class="btn-toggle-voice btn-control-3d" aria-label="Matikan suara penjelasan" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-suara-on.png" alt=""></span>
+            <span class="ctrl-label">Suara: Nyala</span>
+          </button>
+          <button type="button" class="btn-toggle-music btn-control-3d" aria-label="Matikan musik latar" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-musik-on.png" alt=""></span>
+            <span class="ctrl-label">Musik: Nyala</span>
+          </button>
+          <button type="button" class="btn-open-info btn-control-3d" aria-label="Buka panduan dan informasi">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-panduan.png" alt=""></span>
+            <span class="ctrl-label">Panduan</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="bacaan-grid">
+        <!-- Daftar Samping 9 Bacaan — 100% muat tanpa scroll -->
+        <aside class="bacaan-sidebar sky-panel" aria-label="Daftar bacaan salat">
+          <div id="reading-buttons"></div>
+        </aside>
+
+        <!-- Panel Utama Bacaan (Bingkai Emas, 2 Kolom — Tanpa Scroll) -->
+        <article class="bacaan-main-panel gold-panel">
+          <div class="bacaan-header-row">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h3 id="reading-title" class="text-lg md:text-2xl font-black text-slate-900 leading-none truncate">Takbiratul Ihram</h3>
+              <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-sky-100 border border-sky-300 text-sky-900 text-[11px] font-extrabold whitespace-nowrap">
+                <img src="assets/images/icons/icon-book.png" alt="" class="w-4 h-4"><span id="reading-chunk-label">Bacaan Pendek</span>
+              </span>
+            </div>
+            <button type="button" id="btn-reading-combine" class="hidden btn-control-3d btn-compact border-sky-400 bg-sky-50 text-sky-950 shrink-0" aria-pressed="false">
+              Gabungkan Semua
+            </button>
+          </div>
+
+          <!-- Navigasi Potongan Ringkas untuk Bacaan Panjang -->
+          <div id="reading-step-bar" class="hidden items-center justify-between gap-2 bg-sky-50 border border-sky-200 rounded-full px-2 py-1 flex-shrink-0">
+            <button type="button" id="btn-chunk-prev" class="btn-control-3d btn-compact">← Sebelumnya</button>
+            <div id="reading-chunk-pills" class="flex items-center gap-1 justify-center flex-wrap" role="group" aria-label="Pilih potongan bacaan"></div>
+            <button type="button" id="btn-chunk-next" class="btn-control-3d btn-compact">Berikutnya →</button>
+          </div>
+
+          <!-- 2 Kolom: Ilustrasi Gerakan (Kiri) + Arab/Latin/Arti + Tombol Audio (Kanan) -->
+          <div class="bacaan-body-split">
+            <div class="bacaan-figure-box">
+              <img id="reading-posture-img" src="assets/images/bacaan/utama/utama-01-takbiratul-ihram.jpg" alt="Ilustrasi gerakan Takbiratul Ihram">
+            </div>
+
+            <div class="bacaan-text-stack">
+              <section class="bacaan-box bacaan-box-arab">
+                <span class="bacaan-pill-tag tag-arab">ARAB</span>
+                <p id="reading-arabic" dir="rtl" lang="ar" class="arabic-text m-0">اللّٰهُ أَكْبَرُ</p>
+              </section>
+              <section class="bacaan-box bacaan-box-latin">
+                <span class="bacaan-pill-tag tag-latin">LATIN</span>
+                <p id="reading-latin" class="m-0">Allāhu akbar.</p>
+              </section>
+              <section class="bacaan-box bacaan-box-arti">
+                <span class="bacaan-pill-tag tag-arti">ARTI</span>
+                <p id="reading-meaning" class="m-0">Allah Mahabesar.</p>
+              </section>
+
+              <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                <button type="button" id="reading-speak-chunk" class="hidden btn-3d btn-3d-yellow px-4 py-1.5 text-xs md:text-sm">
+                  <img src="assets/images/icons/icon-play-audio.png" alt="" class="btn-icon-img w-4 h-4"><span>Dengar Potongan Ini</span>
+                </button>
+                <button type="button" id="reading-speak-full" class="btn-3d btn-3d-blue px-4 py-1.5 text-xs md:text-sm">
+                  <img src="assets/images/icons/icon-play-audio-white.png" alt="" class="btn-icon-img w-4 h-4"><span>Dengar Bacaan Lengkap</span>
+                </button>
+                <span id="reading-audio-note" class="text-[11px] text-amber-900 font-bold" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-strip">
+            <img src="assets/images/icons/icon-bulb.png" alt="">
+            <span>Latih per potongan bersama guru atau orang tua. Setelah lancar, tekan <strong>Gabungkan Semua</strong> untuk membaca utuh.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 7. SCREEN GAME PASANGKAN RAKAAT ==================== -->
+    <section id="screen-pairing" class="screen-view flex flex-col justify-between" aria-hidden="true" inert aria-label="Permainan Pasangkan Rakaat">
+      <div class="scene-arch" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-right" aria-hidden="true">
+      <div class="scene-carpet" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-right" aria-hidden="true">
+
+      <header class="sub-topbar">
+        <button type="button" class="btn-back-to-home btn-beranda-pill">
+          <img src="assets/images/icons/icon-beranda.png" alt=""><span>Beranda</span>
+        </button>
+        <h2 class="sub-title-crest m-0">Pasangkan <span class="gold-accent">Jumlah Rakaat</span></h2>
+        <div class="ctrl-tile-group">
+          <button type="button" class="btn-toggle-voice btn-control-3d" aria-label="Matikan suara penjelasan" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-suara-on.png" alt=""></span>
+            <span class="ctrl-label">Suara: Nyala</span>
+          </button>
+          <button type="button" class="btn-toggle-music btn-control-3d" aria-label="Matikan musik latar" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-musik-on.png" alt=""></span>
+            <span class="ctrl-label">Musik: Nyala</span>
+          </button>
+          <button type="button" class="btn-open-info btn-control-3d" aria-label="Buka panduan dan informasi">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-panduan.png" alt=""></span>
+            <span class="ctrl-label">Panduan</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="relative z-10 gold-panel p-5 md:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 my-auto items-center max-w-4xl mx-auto w-full">
+        <div id="pairing-prayers" class="flex flex-col gap-2.5" role="group" aria-label="Daftar salat fardu"></div>
+
+        <div class="flex flex-col gap-3" role="group" aria-label="Pilihan jumlah rakaat">
+          <span class="text-xs font-extrabold text-slate-700 text-center uppercase tracking-wider">Ketuk Jumlah Rakaat:</span>
+
+          <button type="button" onclick="GamesMaster.checkPairing(2, this)" class="btn-3d btn-rakaat-2 py-4 px-6 font-black text-xl flex items-center justify-between w-full">
             <span>2 Rakaat</span>
-            <span class="text-2xl">✌️</span>
+            <span class="rakaat-dots text-sky-600" aria-hidden="true">
+              <span class="rakaat-dot"></span>
+              <span class="rakaat-dot"></span>
+            </span>
           </button>
 
-          <button onclick="GamesMaster.checkPairing(3, this)" class="btn-3d py-4 px-6 bg-gradient-to-r from-pink-400 to-pink-500 text-white rounded-2xl font-black text-xl shadow flex items-center justify-between border-2 border-pink-600 hover:scale-102">
+          <button type="button" onclick="GamesMaster.checkPairing(3, this)" class="btn-3d btn-rakaat-3 py-4 px-6 font-black text-xl flex items-center justify-between w-full">
             <span>3 Rakaat</span>
-            <span class="text-2xl">🤟</span>
+            <span class="rakaat-dots text-rose-600" aria-hidden="true">
+              <span class="rakaat-dot"></span>
+              <span class="rakaat-dot"></span>
+              <span class="rakaat-dot"></span>
+            </span>
           </button>
 
-          <button onclick="GamesMaster.checkPairing(4, this)" class="btn-3d py-4 px-6 bg-gradient-to-r from-amber-400 to-amber-500 text-white rounded-2xl font-black text-xl shadow flex items-center justify-between border-2 border-amber-600 hover:scale-102">
+          <button type="button" onclick="GamesMaster.checkPairing(4, this)" class="btn-3d btn-rakaat-4 py-4 px-6 font-black text-xl flex items-center justify-between w-full">
             <span>4 Rakaat</span>
-            <span class="text-2xl">🖐️</span>
+            <span class="rakaat-dots text-amber-600" aria-hidden="true">
+              <span class="rakaat-dot"></span>
+              <span class="rakaat-dot"></span>
+              <span class="rakaat-dot"></span>
+              <span class="rakaat-dot"></span>
+            </span>
           </button>
         </div>
       </div>
 
-      <!-- Feedback Box -->
-      <div id="pairing-feedback" class="text-center font-bold text-slate-700 text-sm">
+      <div id="pairing-feedback" class="relative z-10 text-center font-bold text-slate-900 text-sm bg-white border-2 border-sky-300 rounded-full py-2 px-5 max-w-2xl mx-auto" role="status" aria-live="polite">
         Pilih nama salat di kiri, lalu ketuk jumlah rakaatnya di kanan!
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== 6. SCREEN GAME SUSUN GERAKAN SALAT (DRAG & DROP) ==================== -->
-    <div id="screen-urutan" class="screen-view flex flex-col justify-between bg-gradient-to-b from-emerald-50 via-teal-50 to-white p-4 md:p-5">
-      <!-- Header -->
-      <div class="flex items-center justify-between pb-2 border-b border-emerald-200">
-        <button class="btn-back-to-home btn-3d btn-3d-green py-1.5 px-3.5 text-xs">
-          ← Kembali
+    <!-- ==================== 8. SCREEN GAME SUSUN GERAKAN SALAT ==================== -->
+    <section id="screen-urutan" class="screen-view flex flex-col justify-between gap-2" aria-hidden="true" inert aria-label="Permainan Susun Gerakan Salat">
+      <div class="scene-arch" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-right" aria-hidden="true">
+      <div class="scene-carpet" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-right" aria-hidden="true">
+
+      <header class="sub-topbar">
+        <button type="button" class="btn-back-to-home btn-beranda-pill">
+          <img src="assets/images/icons/icon-beranda.png" alt=""><span>Beranda</span>
         </button>
-        <div class="flex items-center gap-2">
-          <span class="text-base md:text-lg font-black text-emerald-950">
-            🎯 Susun Gerakan Salat
-          </span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="GamesMaster.initGameDragDrop()" class="btn-3d bg-white text-emerald-700 border border-emerald-300 py-1.5 px-3 text-xs font-bold rounded-xl shadow-sm">
-            🔄 Acak Ulang
+        <h2 class="sub-title-crest m-0">Susun <span class="gold-accent">Gerakan Salat</span></h2>
+        <div class="ctrl-tile-group">
+          <button type="button" id="btn-drag-reset" onclick="GamesMaster.initGameDragDrop()" class="btn-control-3d border-emerald-400">
+            <span class="ctrl-icon text-emerald-700 font-black text-lg" aria-hidden="true">↻</span>
+            <span class="ctrl-label">Acak</span>
           </button>
-          <button class="btn-screen-vo btn-control-3d text-sm w-9 h-9" title="Putar Suara Panduan">
-            🔊
+          <button type="button" class="btn-toggle-voice btn-control-3d" aria-label="Matikan suara penjelasan" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-suara-on.png" alt=""></span>
+            <span class="ctrl-label">Suara: Nyala</span>
+          </button>
+          <button type="button" class="btn-toggle-music btn-control-3d" aria-label="Matikan musik latar" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-musik-on.png" alt=""></span>
+            <span class="ctrl-label">Musik: Nyala</span>
+          </button>
+          <button type="button" class="btn-open-info btn-control-3d" aria-label="Buka panduan dan informasi">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-panduan.png" alt=""></span>
+            <span class="ctrl-label">Panduan</span>
           </button>
         </div>
+      </header>
+
+      <div id="drag-drop-feedback" class="relative z-10 text-center font-bold text-slate-900 bg-white border-2 border-sky-300 text-xs md:text-sm py-1.5 px-4 rounded-full max-w-4xl mx-auto w-full" role="status" aria-live="polite">
+        Cara main: ketuk kartu gerakan lalu ketuk kotak nomornya (atau seret kartu ke kotak).
       </div>
 
-      <!-- Instruction / Feedback Bar -->
-      <div id="drag-drop-feedback" class="text-center font-bold text-emerald-900 text-xs md:text-sm py-1">
-        Tarik kartu gerakan di atas, lalu jatuhkan (Drop) ke kotak nomor urutan yang benar!
-      </div>
+      <div id="drag-source-pool" class="relative z-10 w-full max-w-6xl mx-auto sky-panel urutan-pool-grid" aria-label="Kartu gerakan salat"></div>
 
-      <!-- Pool Kartu Sumber (Draggable) -->
-      <div class="w-full flex items-center justify-start md:justify-center gap-2 md:gap-3 overflow-x-auto py-2 px-1 border-b border-emerald-100 min-h-[95px] md:min-h-[110px]" id="drag-source-pool">
-        <!-- Populated by JS -->
-      </div>
+      <div id="drop-target-slots" class="relative z-10 w-full max-w-6xl mx-auto urutan-slot-grid" aria-label="Kotak nomor urutan 1 sampai 10"></div>
 
-      <!-- 10 Target Drop Slots (Numbered Slots 1 - 10) -->
-      <div class="w-full grid grid-cols-5 md:grid-cols-10 gap-2 my-auto" id="drop-target-slots">
-        <!-- Populated by JS -->
-      </div>
+      <aside class="relative z-10 tip-strip urutan-tip-strip max-w-6xl mx-auto w-full">
+        <img src="assets/images/icons/icon-bulb.png" alt="">
+        <div>
+          <strong>Ingat ya!</strong> Rangkaian 1–10 adalah urutan dasar. Setelah <strong>sujud kedua</strong> kita kembali berdiri mengulang rakaat berikutnya (mulai Al-Fatihah) sebelum tasyahud akhir dan salam.
+          <strong>Contoh Salat Subuh (2 rakaat):</strong> Rakaat 1 (Berdiri → Takbir → Bersedekap → Rukuk → Iktidal → Sujud 1 → Duduk antara 2 Sujud → Sujud 2) → Rakaat 2 (Berdiri Lagi → Rukuk → Iktidal → Sujud 1 → Duduk antara 2 Sujud → Sujud 2 → <strong>Tasyahud Akhir → Salam</strong>).
+        </div>
+      </aside>
+    </section>
 
-      <div class="text-center text-[11px] text-slate-500 font-semibold py-0.5">
-        💡 Tip: Kamu bisa menyeret kartu (*drag & drop*) atau mengetuk kartu lalu mengetuk kotak nomornya!
-      </div>
-    </div>
+    <!-- ==================== 9. SCREEN KUIS BINTANG ==================== -->
+    <section id="screen-kuis" class="screen-view flex flex-col justify-between" aria-hidden="true" inert aria-label="Kuis Bintang">
+      <div class="scene-arch" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-right" aria-hidden="true">
+      <div class="scene-carpet" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-right" aria-hidden="true">
 
-    <!-- ==================== 7. SCREEN KUIS BINTANG (5 SOAL) ==================== -->
-    <div id="screen-kuis" class="screen-view flex flex-col justify-between bg-gradient-to-b from-sky-50 to-purple-50 p-5">
-      <!-- Quiz Header -->
-      <div class="flex items-center justify-between pb-2 border-b border-slate-200">
-        <button class="btn-back-to-home btn-3d btn-3d-blue py-1.5 px-3 text-xs">
-          ← Beranda
+      <header class="sub-topbar">
+        <button type="button" class="btn-back-to-home btn-beranda-pill">
+          <img src="assets/images/icons/icon-beranda.png" alt=""><span>Beranda</span>
         </button>
-        <span id="quiz-num" class="font-extrabold text-sky-900 text-sm md:text-base bg-white px-4 py-1 rounded-full border border-sky-300 shadow-sm">
+        <h2 class="sub-title-crest m-0">Kuis <span class="gold-accent">Bintang</span></h2>
+        <div class="ctrl-tile-group">
+          <button type="button" id="btn-quiz-speak" class="btn-control-3d" aria-label="Bacakan soal kuis ini">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-play-audio.png" alt=""></span>
+            <span class="ctrl-label">Ulang Soal</span>
+          </button>
+          <button type="button" class="btn-toggle-voice btn-control-3d" aria-label="Matikan suara penjelasan" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-suara-on.png" alt=""></span>
+            <span class="ctrl-label">Suara: Nyala</span>
+          </button>
+          <button type="button" class="btn-toggle-music btn-control-3d" aria-label="Matikan musik latar" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-musik-on.png" alt=""></span>
+            <span class="ctrl-label">Musik: Nyala</span>
+          </button>
+          <button type="button" class="btn-open-info btn-control-3d" aria-label="Buka panduan dan informasi">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-panduan.png" alt=""></span>
+            <span class="ctrl-label">Panduan</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="relative z-10 gold-panel max-w-2xl w-full mx-auto p-5 md:p-6 text-center my-auto flex flex-col items-center">
+        <span id="quiz-num" class="font-black text-amber-950 text-xs md:text-sm bg-amber-200 px-4 py-1 rounded-full border-2 border-amber-400 mb-3">
           Soal 1 dari 5
         </span>
-        <button id="btn-quiz-speak" title="Dengarkan Soal Ini" class="btn-control-3d text-sm w-9 h-9">
-          🔊
-        </button>
-      </div>
-
-      <!-- Question Card -->
-      <div class="card-3d max-w-xl w-full mx-auto p-5 md:p-6 bg-white border-2 border-sky-200 text-center my-auto flex flex-col items-center">
-        <div id="quiz-icon" class="text-4xl mb-2">🕌</div>
-        <h3 id="quiz-question" class="text-base md:text-lg font-bold text-slate-800 leading-snug">
+        <img id="quiz-star-badge" src="assets/images/menus/menu-kuis-bintang.png" alt="" class="w-16 h-14 object-contain mb-2">
+        <h3 id="quiz-question" class="text-base md:text-xl font-extrabold text-slate-900 leading-snug">
           Pertanyaan kuis akan muncul di sini...
         </h3>
+        <div id="quiz-options" class="flex flex-col gap-2.5 w-full mt-5"></div>
+      </div>
 
-        <!-- Options Container -->
-        <div id="quiz-options" class="flex flex-col gap-2.5 w-full mt-5">
-          <!-- Populated by JS -->
+      <p class="relative z-10 text-center text-xs text-slate-800 font-bold bg-white/90 border border-sky-200 rounded-full py-1 px-4 mx-auto">
+        Setiap jawaban benar mendapatkan 20 poin (skor maksimal 100).
+      </p>
+    </section>
+
+    <!-- ==================== 10. SCREEN PIAGAM PENGHARGAAN ==================== -->
+    <section id="screen-sertifikat" class="screen-view flex flex-col justify-center items-center" aria-hidden="true" inert aria-label="Piagam Penghargaan">
+      <div class="scene-arch" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-lentera.png" alt="" class="scene-lantern scene-lantern-right" aria-hidden="true">
+      <div class="scene-carpet" aria-hidden="true"></div>
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-left" aria-hidden="true">
+      <img src="assets/images/icons/dekor-daun.png" alt="" class="scene-leaf scene-leaf-right" aria-hidden="true">
+
+      <div class="relative z-10 gold-panel max-w-lg w-full p-6 md:p-7 flex flex-col items-center text-center">
+        <div class="ctrl-tile-group self-end mb-1">
+          <button type="button" class="btn-toggle-voice btn-control-3d btn-compact" aria-label="Matikan suara penjelasan" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-suara-on.png" alt=""></span>
+            <span class="ctrl-label">Suara: Nyala</span>
+          </button>
+          <button type="button" class="btn-toggle-music btn-control-3d btn-compact" aria-label="Matikan musik latar" aria-pressed="true">
+            <span class="ctrl-icon"><img src="assets/images/icons/icon-musik-on.png" alt=""></span>
+            <span class="ctrl-label">Musik: Nyala</span>
+          </button>
         </div>
-      </div>
 
-      <!-- Footer Info -->
-      <div class="text-center text-xs text-slate-500 font-semibold">
-        ⭐ Setiap jawaban benar mendapatkan 20 poin (Skor Maksimal 100).
-      </div>
-    </div>
-
-    <!-- ==================== 8. SCREEN SERTIFIKAT PRESTASI ==================== -->
-    <div id="screen-sertifikat" class="screen-view flex flex-col justify-center items-center bg-gradient-to-b from-amber-100 via-yellow-50 to-sky-100 p-6">
-      <div class="card-3d max-w-lg w-full p-6 md:p-8 bg-white border-4 border-amber-300 shadow-2xl flex flex-col items-center text-center relative overflow-hidden">
-        <!-- Top VO Replay -->
-        <button class="btn-screen-vo absolute top-3 right-3 btn-control-3d text-sm w-8 h-8" title="Dengarkan Suara Selamat">
-          🔊
-        </button>
-
-        <div class="text-4xl mb-1 anim-bounce">🏆</div>
-        <span class="text-xs font-black tracking-widest text-amber-700 uppercase bg-amber-100 px-4 py-1 rounded-full">
-          Piagam Penghargaan Cilik
+        <img src="assets/images/menus/menu-kuis-bintang.png" alt="" class="w-20 h-16 object-contain anim-bounce mb-1">
+        <span class="text-xs font-black tracking-widest text-amber-950 uppercase bg-amber-200 border-2 border-amber-400 px-4 py-1 rounded-full">
+          Piagam Penghargaan
         </span>
-        
-        <h2 class="text-2xl md:text-3xl font-black text-slate-800 mt-2">
+
+        <h2 class="text-2xl md:text-3xl font-black text-slate-900 mt-2">
           Juara Cilik Salat Fardu
         </h2>
-        
-        <p class="text-xs text-slate-500 font-semibold mt-1">Diberikan dengan bangga kepada:</p>
-        
-        <!-- Student Avatar and Name -->
-        <div class="flex items-center gap-3 my-3 bg-sky-50 px-5 py-2.5 rounded-2xl border-2 border-sky-200">
-          <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow">
-            <img id="cert-avatar-img" src="assets/images/avatar-ahmad.jpg" alt="Avatar" class="w-full h-full object-cover">
+
+        <p class="text-xs text-slate-600 font-semibold mt-1">Diberikan kepada (nama panggilan):</p>
+
+        <div class="flex items-center gap-3 my-3 bg-sky-50 px-5 py-2.5 rounded-full border-2 border-sky-300 max-w-full">
+          <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-white shrink-0">
+            <img id="cert-avatar-img" src="assets/images/avatar-ahmad.png" alt="Avatar murid" class="w-full h-full object-cover">
           </div>
-          <span id="cert-name" class="text-xl md:text-2xl font-black text-sky-900">Nama Murid</span>
+          <span id="cert-name" class="text-xl md:text-2xl font-black text-slate-900 break-words">Nama Panggilan</span>
         </div>
 
-        <!-- Stars and Score -->
         <div class="flex flex-col items-center gap-1 my-1">
-          <span id="cert-stars" class="text-2xl tracking-widest text-amber-400">⭐⭐⭐⭐⭐</span>
-          <div class="text-xs font-bold text-slate-600">
-            Nilai Akhir: <span id="cert-score" class="text-lg font-black text-emerald-600">100/100</span>
+          <span id="cert-stars" class="text-2xl tracking-widest text-amber-500" aria-label="Pencapaian bintang">⭐⭐⭐⭐⭐</span>
+          <div class="text-xs font-bold text-slate-700">
+            Nilai Akhir: <span id="cert-score" class="text-lg font-black text-emerald-700">100/100</span>
           </div>
         </div>
 
-        <p class="text-xs text-slate-600 font-medium italic mt-2 px-4 leading-relaxed">
-          "Hebat sekali! Terus semangat belajar dan jangan lupa selalu mendirikan salat lima waktu dengan tertib ya!"
+        <p class="text-xs text-slate-700 italic mt-2 px-4 leading-relaxed">
+          "Hebat sekali! Terus semangat belajar dan berlatih salat lima waktu bersama guru dan orang tua ya."
         </p>
 
-        <!-- Action Buttons -->
         <div class="flex items-center gap-3 mt-5 w-full">
-          <button id="btn-cert-replay" class="btn-3d btn-3d-yellow flex-1 py-3 text-sm">
-            <span>🔄 Main Lagi</span>
+          <button type="button" id="btn-cert-replay" class="btn-3d btn-3d-yellow flex-1 py-3 text-sm">
+            <span>Main Lagi</span>
           </button>
-          <button id="btn-cert-home" class="btn-3d btn-3d-green flex-1 py-3 text-sm">
-            <span>🏠 Kembali ke Beranda</span>
+          <button type="button" id="btn-cert-home" class="btn-3d btn-3d-green flex-1 py-3 text-sm">
+            <span>Ke Beranda</span>
           </button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== MODAL POPUP: INFO KREATOR & TUJUAN PEMBELAJARAN ==================== -->
-    <div id="modal-creator" class="modal-overlay">
-      <div class="modal-content max-w-lg w-full p-6 md:p-8 text-left relative border-4 border-sky-300 max-h-[90vh] overflow-y-auto">
-        <button id="btn-close-creator-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center text-base shadow-sm">
-          ×
+    <!-- ==================== MODAL: PANDUAN, RUJUKAN, LISENSI & KREATOR (DI BAWAH) ==================== -->
+    <div id="modal-creator" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-creator-title" aria-hidden="true" inert>
+      <div class="modal-content max-w-xl w-full p-4 text-left relative overflow-visible">
+        <button type="button" id="btn-close-creator-modal" class="absolute top-4 right-4 btn-control-3d btn-compact" aria-label="Tutup jendela panduan">
+          Tutup ✕
         </button>
 
-        <div class="flex items-center gap-3 mb-4 border-b pb-3 border-slate-200">
-          <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl shadow-inner">
-            👨‍🏫
-          </div>
+        <div class="flex items-center gap-3 mb-4 border-b pb-3 border-slate-200 pr-24">
+          <img src="assets/images/icons/icon-panduan.png" alt="" class="w-10 h-10 shrink-0">
           <div>
-            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Informasi Bahan Ajar</span>
-            <h3 class="text-lg md:text-xl font-black text-slate-800">Mengenal Salat Fardu</h3>
+            <span class="text-xs font-bold text-sky-700 uppercase tracking-wider block">Panduan &amp; Informasi</span>
+            <h3 id="modal-creator-title" class="text-lg md:text-xl font-black text-slate-900">Mengenal Salat Fardu</h3>
           </div>
         </div>
 
-        <!-- Identitas Kreator -->
-        <div class="mb-4 bg-sky-50 p-3.5 rounded-2xl border border-sky-200">
-          <span class="text-xs font-bold text-sky-800 uppercase tracking-wider block">Kreator Materi</span>
-          <span class="text-base font-extrabold text-sky-950 block mt-0.5">Andriansyah, S.Pd.I</span>
-          <span class="text-xs text-slate-500 block mt-0.5">Pendidikan Agama Islam & Budi Pekerti (Fase A)</span>
-        </div>
-
-        <!-- Tujuan Pembelajaran -->
         <div class="mb-4">
-          <h4 class="text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <span>🎯</span> Tujuan Pembelajaran:
+          <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider mb-1.5">
+            Panduan Penggunaan
           </h4>
-          <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-5 leading-relaxed">
-            <li>Murid dapat <strong>mengenal nama-nama 5 waktu salat fardu</strong> dalam sehari semalam secara runtut.</li>
-			<li>Murid dapat <strong>mengetahui bacaan salat fardu</strong> pada setiap gerakannya.</li>
-            <li>Murid dapat <strong>memasangkan jumlah rakaat</strong> pada setiap salat fardu dengan tepat.</li>
-            <li>Murid dapat <strong>mengurutkan langkah gerakan salat</strong> dari berdiri tegak sampai salam melalui tantangan interaktif.</li>
-            <li>Menumbuhkan <strong>motivasi dan kebiasaan beribadah salat</strong> secara tertib sejak dini.</li>
+          <ul class="text-xs text-slate-700 space-y-1 list-disc pl-5 leading-relaxed">
+            <li>Pilih karakter dan ketik <strong>nama panggilan</strong> untuk masuk ke menu utama.</li>
+            <li>Gunakan tombol <strong>Suara</strong> untuk mengatur suara penjelasan/bacaan dan <strong>Musik</strong> untuk musik latar secara terpisah.</li>
+            <li>Pada menu <strong>Kenali Bacaan</strong>, latih per potongan bersama guru atau orang tua, lalu tekan <strong>Gabungkan Semua</strong> setelah lancar.</li>
+            <li>Pada permainan <strong>Susun Gerakan</strong>, ketuk kartu lalu ketuk kotak nomornya (atau seret kartu ke kotak).</li>
+            <li>Tekan ikon <strong>Layar Penuh</strong> di pojok kanan bawah untuk tampilan penuh 16:9.</li>
           </ul>
         </div>
 
-        <!-- Keterangan Hak Cipta & Aset AI -->
-        <div class="border-t pt-3 border-slate-200">
-          <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Aset & Visual</span>
-          <p class="text-[11px] text-slate-500 mt-1 italic leading-relaxed">
-            "Ilustrasi visual 3D bergaya kartun dihasilkan dengan bantuan AI. Seluruh ikon dan efek suara berlisensi royalty-free."
-          </p>
+        <div class="mb-4 border-t pt-3 border-slate-200">
+          <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider mb-1.5">
+            Tujuan Pembelajaran
+          </h4>
+          <ul class="text-xs text-slate-700 space-y-1 list-disc pl-5 leading-relaxed">
+            <li>Mengenal nama dan waktu lima salat fardu dalam sehari semalam.</li>
+            <li>Mengetahui jumlah rakaat pada setiap salat fardu dengan tepat.</li>
+            <li>Mengenal gerakan dan bacaan salat fardu secara bertahap bersama guru atau orang tua.</li>
+            <li>Menyusun urutan gerakan dasar salat serta memahami pengulangan rakaat sebelum tasyahud akhir dan salam.</li>
+          </ul>
+        </div>
+
+              <div class="mb-4 border-t pt-3 border-slate-200">
+          <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider mb-1.5">
+            Keterangan
+          </h4>
+          <ul class="text-[11px] text-slate-700 space-y-1 list-disc pl-5 leading-relaxed">
+            Audio, gambar dan Ilustrasi visual dalam aplikasi ini dibuat dengan bantuan teknologi  Artificial Intellegence (AI)
+          </ul>
+        </div>
+
+        <!-- Identitas Kreator  -->
+        <div class="border-t-2 pt-3 border-amber-300 bg-amber-50 p-3.5 rounded-2xl">
+          <span class="text-[11px] font-bold text-amber-800 uppercase tracking-wider block">Kreator</span>
+          <span class="text-[11px] font-black text-slate-900 block mt-0.5">ANDRIANSYAH, S.Pd.I</span>
+          
         </div>
       </div>
     </div>
 
-  </div>
+  </main>
 
-  <audio id="background-music" src="assets/audio/musik-latar-anak.wav" preload="auto" loop></audio>
+  <!-- Tombol Layar Penuh (Pojok Kanan Bawah) -->
+  <button type="button" id="btn-fullscreen-toggle" class="btn-fullscreen-fab" aria-label="Masuk ke mode layar penuh" title="Layar Penuh">
+    <img id="fullscreen-icon" src="assets/images/icons/icon-fullscreen-enter.png" alt="Layar Penuh">
+  </button>
 
-  <!-- JavaScript Modules -->
+  <audio id="background-music" src="assets/audio/musik-latar-anak.mp3" preload="auto" loop></audio>
+
   <script src="js/tts.js"></script>
   <script src="js/games.js"></script>
   <script src="js/app.js"></script>

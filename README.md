@@ -1,68 +1,51 @@
-# Media Pembelajaran Interaktif (MPI): Mengenal Salat Fardu
+# Media Pembelajaran Interaktif: Mari Mengenal Salat Fardu
 
-Aplikasi web Media Pembelajaran Interaktif (MPI) untuk murid SD Kelas 1 dan 2 (Fase A) pada materi **Pendidikan Agama Islam: Mengenal Salat Fardu**.
+Media pembelajaran interaktif untuk membantu murid mengenal lima waktu salat fardu, jumlah rakaat, gerakan, dan bacaan salat secara bertahap bersama guru atau orang tua.
 
-## 📁 Struktur Direktori Proyek
+## Metadata yang Disarankan
+- **Judul:** Mari Mengenal Salat Fardu
+- **Deskripsi:** Ayo, kenali lima salat fardu! Kamu akan belajar waktu salat, jumlah rakaat, gerakan, dan bacaannya. Coba permainan memasangkan rakaat dan menyusun gerakan, lalu ikuti Kuis Bintang. Mintalah guru atau orang tua mendampingi latihan gerakan dan bacaanmu.
+- **Kreator:** Andriansyah, S.Pd.I
+- **Kategori:** PAI dan Budi Pekerti • Fikih • Salat Fardu
 
-```text
-SALAT FARDU/
-├── index.html                      # Halaman utama aplikasi (Lanskap Rasio 16:9)
-├── README.md                       # Dokumentasi lengkap panduan & kurasi
-├── css/
-│   └── style.css                   # Desain UI 3D Cartoon (Clay Style), Rasio 16:9, & Animasi
-├── js/
-│   ├── app.js                      # Navigasi, Form Murid, Autoplay VO, & Modal Info Kreator
-│   ├── tts.js                      # Text-to-Speech Suara Anak Indonesia & Synthesizer SFX
-│   └── games.js                    # Eksplorasi 5 Salat, Pasangkan Rakaat, Susun Gerakan Salat (Drag & Drop), & Kuis
-└── assets/
-    ├── images/                     # Aset visual foto/ilustrasi 3D
-    │   ├── cover-masjid.jpg        # Foto/Gambar Sampul Masjid 16:9 Layar Penuh
-    │   ├── avatar-ahmad.jpg        # Karakter 3D Ahmad
-    │   ├── avatar-fatimah.jpg      # Karakter 3D Fatimah
-    │   ├── avatar-ali.jpg          # Karakter 3D Ali
-    │   ├── avatar-aisyah.jpg       # Karakter 3D Aisyah
-    │   ├── visual-salat-subuh.jpg  # Visual Waktu Subuh
-    │   ├── visual-salat-zuhur.jpg  # Visual Waktu Zuhur
-    │   ├── visual-salat-asar.jpg   # Visual Waktu Asar
-    │   ├── visual-salat-magrib.jpg # Visual Waktu Magrib
-    │   ├── visual-salat-isya.jpg   # Visual Waktu Isya
-    │   ├── gerakan-berdiri-tegak.jpg # Gerakan 1: Berdiri Tegak
-    │   ├── gerakan-takbir.jpg      # Gerakan 2: Takbiratul Ihram
-    │   ├── gerakan-bersedekap.jpg  # Gerakan 3: Bersedekap
-    │   ├── gerakan-rukuk.jpg       # Gerakan 4: Rukuk
-    │   ├── gerakan-itidal.jpg      # Gerakan 5: Iktidal
-    │   ├── gerakan-sujud.jpg       # Gerakan 6: Sujud
-    │   ├── gerakan-tahiyat.jpg     # Gerakan 7: Duduk Tahiyat
-    │   └── gerakan-salam.jpg       # Gerakan 8: Salam
-    └── audio/                      # Aset audio & panduan
-        └── PETUNJUK_AUDIO.txt
-```
+## Pembaruan Utama (Menindaklanjuti Catatan Kurasi)
+1. **Ilustrasi Rukuk:** Diperbarui pada `assets/images/gerakan-rukuk.jpg` dan `assets/images/rukuk.jpg` agar punggung lebih rata dan kepala sejajar dengan pandangan ke tempat sujud. Tetap disarankan untuk ditinjau bersama guru PAI.
+2. **Halaman Intro & Judul Seragam:** Judul aplikasi diseragamkan menjadi **"Mari Mengenal Salat Fardu"**. Pada halaman intro, ikon dua anak dihapus, tombol **Mulai Petualangan!** berada tepat di tengah layar, dan panel judul + subjudul diturunkan mendekati tombol agar lebih seimbang.
+3. **Susun Gerakan (Tap-to-Place, Zero Scroll 16:9 & Pengulangan Rakaat):**
+   - Memperbaiki benturan event `touchstart`/`click` sehingga mengetuk kartu lalu mengetuk kotak nomor berjalan baik di sentuhan, mouse, maupun keyboard.
+   - Menggunakan tata letak grid 10 kolom tanpa scroll ke atas/bawah maupun kiri/kanan pada tampilan 16:9.
+   - Menambahkan tanda kartu terpilih (`Dipilih` + bingkai kuning + `aria-pressed`) serta sorotan kotak target dan umpan balik langsung (`aria-live="polite"`).
+   - Menambahkan penjelasan pengulangan rakaat setelah sujud kedua serta contoh alur **Salat Subuh 2 rakaat**.
+4. **Kenali Bacaan Bertahap (Zero Scroll 16:9 & Font Diperbesar):**
+   - Memecah bacaan panjang (Doa Iftitah, Surah Al-Fatihah, Duduk antara Dua Sujud, Iktidal, dan Bacaan Tasyahud) menjadi potongan pendek lengkap dengan Arab, latin, arti, tombol dengar per potongan, navigasi `Sebelumnya`/`Berikutnya`, dan tombol **Gabungkan Semua**.
+   - Menghilangkan label kelompok (`1. Awal Salat`, `2. Inti Gerakan`, `3. Akhir Salat`) dan memperbesar ukuran huruf menu kiri, Arab, latin, dan artinya sambil tetap menjaga tampilan tanpa scroll.
+5. **Aset PNG/JPEG Terpisah & Mudah Diganti:**
+   - Seluruh aset gambar berformat PNG/JPEG (tanpa SVG) dengan folder terpisah untuk desain tombol (`assets/images/buttons/`), kartu menu (`menus/`), ikon (`icons/`), serta gambar tombol dan gambar utama yang terpisah untuk **Jelajah Gerakan** (`gerakan/tombol/`, `gerakan/utama/`) dan **Kenali Bacaan** (`bacaan/tombol/`, `bacaan/utama/`). Panduan lengkap tersedia di `assets/images/PANDUAN_GANTI_ASET.txt`.
+5. **Tampilan Fokus & Aksesibilitas:**
+   - Panel putih bersih dengan teks gelap, dekorasi masjid diredam, dan bayangan tombol dikurangi.
+   - Ikon lima jari pada tombol `4 Rakaat` diganti dengan empat titik visual (serta 2 titik untuk 2 Rakaat dan 3 titik untuk 3 Rakaat).
+   - Tombol kontrol di header memiliki label singkat dan posisi konsisten: **Suara**, **Musik: Nyala/Mati** (terpisah dari suara penjelasan), dan **Info**.
+   - Layar yang tidak aktif menggunakan atribut `inert` dan `aria-hidden="true"` sehingga navigasi keyboard (`Tab`) hanya berada di layar aktif atau di dalam modal yang sedang terbuka.
+6. **Substansi, Kebahasaan, Inklusivitas, & Privasi:**
+   - Waktu **Asar**: *Sore hari setelah masuk waktu Asar, sebelum matahari terbenam*.
+   - Waktu **Isya**: *Malam hari setelah mega merah di langit menghilang*.
+   - Ejaan konsisten menggunakan **"salat"** (bukan "sholat"), titik ganda pada terjemah iftitah dirapikan, teks Arab syahadat dan selawat pada tasyahud dipisahkan, serta harakat Arab yang terselip pada latin tasyahud dihapus.
+   - Menambahkan panduan pendampingan guru/orang tua serta penyesuaian gerakan bagi murid dengan keterbatasan gerak.
+   - Tetap menggunakan **nama panggilan saja** tanpa meminta identitas lengkap murid.
 
-## ✨ Fitur-Fitur Utama Terbaru
+## Rujukan Materi & Bacaan
+- NU Online, *"Tata Cara Pelaksanaan Shalat Fardhu Lima Waktu"*: https://islam.nu.or.id/shalat/tata-cara-pelaksanaan-shalat-fardhu-lima-waktu-HiNmU
 
-1. **Rasio Presisi 16:9:**
-   - Terkunci rapi menggunakan kalkulasi `min(100vw, calc(100vh * (16 / 9)))` dengan latar belakang gradien halus dan tata letak yang pas di layar komputer, laptop, maupun tablet.
-2. **Voice Over Anak-Anak Berbahasa Indonesia Fasih & Jelas:**
-   - Menggunakan sintesis suara cilik berbahasa Indonesia yang jernih (*pitch* ceria anak-anak), pelafalan tervalidasi KBBI/bahasa Indonesia alami, dan tempo yang ramah anak.
-   - Dilengkapi fitur *Autoplay Voice Over* saat cover pertama kali dibuka.
-3. **Tombol Informasi Kreator `(i)` di Pojok Kanan Atas:**
-   - Menyajikan informasi pengembang: **Andriansyah, S.Pd.I**.
-   - Dilengkapi **Tujuan Pembelajaran** (Capaian Pembelajaran Fase A PAI) dan atribusi lisensi aset.
-4. **Menu Jelajah Gerakan & Kenali Bacaan:**
-   - Jelajah 10 posisi/gerakan salat dengan gambar, deskripsi, dan voice over.
-   - Kenali 9 bacaan salat dengan teks Arab, latin, terjemahan, dan voice over.
-5. **Menu 'Susun Gerakan Salat' (Tantangan Drag & Drop 10 Gerakan):**
-   - Menampilkan 10 posisi/gerakan salat lengkap, termasuk `gerakan-bersedekap.jpg`.
-   - Mendukung fitur tarik-dan-lepas (*drag & drop*), *touchscreen drag*, serta *tap-to-place* (ketuk kartu lalu ketuk kotak nomor).
-6. **Musik Latar Ceria:**
-   - Musik instrumental orisinal anak-anak disertakan sebagai `assets/audio/musik-latar-anak.wav` dan diputar berulang.
-   - Browser dapat membatasi autoplay; aplikasi mencoba memulai audio otomatis dan membuka audio penuh pada interaksi pertama (klik/ketukan), tanpa tombol audio pada cover.
-7. **Kuis Bintang & Sertifikat Juara Cilik:**
-   - Skor otomatis dicatat atas nama murid yang diinput di awal.
+## Sumber & Lisensi Aset
+- **Ilustrasi karakter, gerakan, waktu salat, latar masjid, dan sampul:** Dihasilkan oleh pengembang dengan bantuan AI generatif.
+- **Ikon antarmuka:** Karakter Unicode/emoji bawaan sistem perangkat dan titik CSS (tanpa paket ikon pihak ketiga).
+- **Efek suara antarmuka (pop, lonceng, boing, fanfare):** Disintesis secara prosedural menggunakan Web Audio API di `js/tts.js` (orisinal, tanpa aset eksternal).
+- **Musik latar & narasi MP3:** Berkas lokal `assets/audio/musik-latar-anak.mp3` dan `assets/audio/voiceovers/*.mp3` yang telah dijernihkan (pengurangan desis/hiss dan pemangkasan jeda kosong) serta dikompresi ke MP3 sehingga ukuran total aplikasi sekitar **13,00 MB** (di bawah batas 20 MB), dengan fallback melodi Web Audio API.
+- **Pustaka kode & font:** Tailwind CSS (MIT License), Google Fonts Fredoka/Quicksand (SIL Open Font License).
 
-## 🚀 Cara Menjalankan
+> **Audio per potongan bacaan:** Seluruh 20 berkas MP3 potongan bacaan (`reading-02-01..04.mp3`, `reading-03-01..07.mp3`, `reading-05-01..02.mp3`, `reading-07-01..02.mp3`, `reading-08-01..05.mp3`), 9 pengantar bacaan (`reading-01..09-intro.mp3`), dan 4 bacaan pendek tanpa pengantar/arti (`reading-01/04/06/09-only.mp3`) siap diputar. Tombol **Suara: Nyala/Mati**, **Musik: Nyala/Mati**, dan **Panduan** (memuat nama kreator **ANDRIANSYAH, S.Pd.I**) tersedia secara konsisten di seluruh halaman.
 
-Klik dua kali berkas `index.html` pada peramban Google Chrome atau Microsoft Edge.
+## Cara Menjalankan
+Buka berkas `index.html` menggunakan peramban modern (Google Chrome / Microsoft Edge).
 
-
-Dibuat oleh: ANDRIANSYAH, S.Pd.I
+Dikembangkan oleh: **Andriansyah, S.Pd.I**
