@@ -2840,7 +2840,7 @@ img[src$="dekor-daun.png"] { display: none !important; }
 #screen-cover #btn-cover-start.cover-start-center {
     animation:
         denyut-tombol 2s ease-in-out infinite,
-        warna-tombol 6s linear infinite !important;
+        warna-tombol 2s linear infinite !important;
 
     transform-origin: center center !important;
     will-change: transform, background, box-shadow;
