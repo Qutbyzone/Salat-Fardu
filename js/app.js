@@ -9,7 +9,7 @@
 
 const App = {
   studentName: '',
-  selectedAvatar: 'assets/images/avatar-ahmad.jpg',
+  selectedAvatar: 'assets/images/avatar-ahmad.png',
   currentScreen: 'screen-cover',
   coverVoStarted: false,
   lastModalOpener: null,
