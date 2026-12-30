@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap');
+/* Font memakai fallback sistem agar tidak membutuhkan Google Fonts/CDN. */
 
 :root {
   --primary-blue: #0284c7;
@@ -35,7 +35,7 @@ body {
 }
 
 body {
-  font-family: 'Fredoka', 'Quicksand', sans-serif;
+  font-family: 'Trebuchet MS', 'Arial Rounded MT Bold', Arial, sans-serif;
   background: #e0f2fe;
   color: var(--text-dark);
   min-height: 100vh;
@@ -2987,4 +2987,71 @@ img[src$="dekor-daun.png"] { display: none !important; }
     margin-top: 8px;
     margin-bottom: 8px;
   }
+}
+
+/* ===== Umpan balik pilihan jawaban Kuis Bintang =====
+   Status warna khusus mengalahkan skin gambar tombol hanya pada pilihan kuis. */
+#quiz-options .btn-quiz-option.quiz-answer-correct {
+  background-image: none !important;
+  background-color: #16a34a !important;
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border: 3px solid #15803d !important;
+  box-shadow: 0 4px 0 #166534 !important;
+  filter: none !important;
+}
+#quiz-options .btn-quiz-option.quiz-answer-wrong {
+  background-image: none !important;
+  background-color: #e11d48 !important;
+  background: #e11d48 !important;
+  color: #ffffff !important;
+  border: 3px solid #be123c !important;
+  box-shadow: 0 4px 0 #9f1239 !important;
+  filter: none !important;
+}
+#quiz-options .btn-quiz-option.quiz-answer-correct-hint {
+  background-image: none !important;
+  background-color: #dcfce7 !important;
+  background: #dcfce7 !important;
+  color: #14532d !important;
+  border: 3px solid #22c55e !important;
+  box-shadow: 0 4px 0 #16a34a !important;
+  filter: none !important;
+}
+#quiz-options .btn-quiz-option:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+
+
+/* Status pilihan dikelola per tombol oleh JavaScript; tidak ada pilihan aktif otomatis. */
+
+
+
+/* Tiga halaman eksplorasi: jangan tampilkan lingkaran/outline otomatis pada tombol konten. */
+#screen-eksplorasi #salat-cards-list .salat-list-btn:focus,
+#screen-eksplorasi #salat-cards-list .salat-list-btn:focus-visible,
+#screen-gerakan #posture-buttons button:focus,
+#screen-gerakan #posture-buttons button:focus-visible,
+#screen-bacaan #reading-buttons button:focus,
+#screen-bacaan #reading-buttons button:focus-visible,
+#screen-bacaan .reading-chunk-pill:focus,
+#screen-bacaan .reading-chunk-pill:focus-visible {
+  outline: none !important;
+  box-shadow: none;
+}
+
+/* Hover hanya memberi respons gerak; warna tombol berubah hanya melalui pilihan klik. */
+#screen-eksplorasi #salat-cards-list .salat-list-btn:hover:not(.active) {
+  filter: none !important;
+}
+#screen-gerakan #posture-buttons button:hover:not(.active) {
+  filter: none !important;
+}
+#screen-bacaan #reading-buttons button:hover:not(.active) {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0c1f3f !important;
+  filter: none !important;
 }

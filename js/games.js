@@ -65,8 +65,8 @@ const GamesMaster = {
     this.prayers.forEach((p, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
-      btn.className = `salat-list-btn${idx === 0 ? ' active' : ''}`;
+      btn.setAttribute('aria-pressed', 'false');
+      btn.className = 'salat-list-btn';
       btn.innerHTML = `<span class="flex items-center gap-3"><img src="${p.icon}" alt=""><span>Salat ${p.name}</span></span><span class="salat-rk-badge">${p.rakaat} rk</span>`;
       btn.onclick = () => {
         AudioMaster.playPop();
@@ -75,19 +75,20 @@ const GamesMaster = {
       listContainer.appendChild(btn);
     });
 
-    this.selectPrayer(0, false);
+    // Konten awal tetap menampilkan Subuh, tetapi tidak menandai tombol sebagai pilihan aktif.
+    this.selectPrayer(0, false, false);
   },
 
-  selectPrayer(idx, playVoice = false) {
+  selectPrayer(idx, playVoice = false, markSelected = playVoice) {
     const p = this.prayers[idx];
     if (!p) return;
     this.currentSelectedPrayer = idx;
 
     const listContainer = document.getElementById('salat-cards-list');
     Array.from(listContainer.children).forEach((c, i) => {
-      const active = i === idx;
+      const active = markSelected && i === idx;
       c.setAttribute('aria-pressed', active ? 'true' : 'false');
-      c.className = `salat-list-btn${active ? ' active' : ''}`;
+      c.className = active ? 'salat-list-btn active' : 'salat-list-btn';
     });
 
     document.getElementById('eksplorasi-img').src = p.img;
@@ -574,12 +575,12 @@ const GamesMaster = {
     if (chosenIdx === q.correct) {
       this.score += 20;
       AudioMaster.playChime();
-      btnElem.className = 'btn-3d w-full py-3.5 px-5 bg-emerald-600 text-white border-2 border-emerald-700 rounded-xl text-left font-bold text-base flex items-center justify-between';
+      btnElem.classList.add('quiz-answer-correct');
       AudioMaster.playVO('quiz-correct');
     } else {
       AudioMaster.playGentleBoing();
-      btnElem.className = 'btn-3d w-full py-3.5 px-5 bg-rose-600 text-white border-2 border-rose-700 rounded-xl text-left font-bold text-base flex items-center justify-between anim-shake';
-      optsContainer.children[q.correct].className = 'btn-3d w-full py-3.5 px-5 bg-emerald-50 text-emerald-900 border-2 border-emerald-500 rounded-xl text-left font-bold text-base flex items-center justify-between';
+      btnElem.classList.add('quiz-answer-wrong', 'anim-shake');
+      optsContainer.children[q.correct].classList.add('quiz-answer-correct-hint');
       AudioMaster.playVO(`quiz-wrong-${this.quizIndex + 1}`);
     }
 

@@ -16,6 +16,7 @@ const App = {
   currentReadingIndex: 0,
   currentChunkIndex: 0,
   showCombinedReading: false,
+  hasSelectedReadingChunk: false,
 
   init() {
     this.setupEventListeners();
@@ -651,20 +652,21 @@ const App = {
     this.postures.forEach((item, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-      b.className = `p-theme-${i % 6}${i === 0 ? ' active' : ''}`;
+      b.setAttribute('aria-pressed', 'false');
+      b.className = `p-theme-${i % 6}`;
       b.innerHTML = `<span class="posture-num-badge">${i + 1}</span><img src="assets/images/${item.btnImg}" alt="" class="posture-mini-img"><span>${item.name}</span>`;
       b.onclick = () => this.selectPosture(i, true);
       wrap.appendChild(b);
     });
-    this.selectPosture(0, false);
+    // Tampilkan materi pertama tanpa memberi status aktif sebelum pengguna mengeklik.
+    this.selectPosture(0, false, false);
   },
 
-  selectPosture(i, voice = true) {
+  selectPosture(i, voice = true, markSelected = voice) {
     const x = this.postures[i];
     if (!x) return;
     document.querySelectorAll('#posture-buttons button').forEach((b, n) => {
-      const active = n === i;
+      const active = markSelected && n === i;
       b.classList.toggle('active', active);
       b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
@@ -689,8 +691,8 @@ const App = {
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.readingIdx = String(i);
-      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-      b.className = i === 0 ? 'active' : '';
+      b.setAttribute('aria-pressed', 'false');
+      b.className = '';
       const countBadge = item.chunks.length > 1
         ? `<span class="reading-bag-badge">${item.chunks.length} bag</span>`
         : '';
@@ -711,19 +713,22 @@ const App = {
       wrap.appendChild(b);
     });
 
-    this.selectReading(0, false);
+    this.hasSelectedReadingChunk = false;
+    // Bacaan pertama ditampilkan sebagai konten awal, bukan sebagai pilihan aktif.
+    this.selectReading(0, false, false);
   },
 
-  selectReading(i, voiceMode = false) {
+  selectReading(i, voiceMode = false, markSelected = !!voiceMode) {
     const item = this.readings[i];
     if (!item) return;
     AudioMaster.stopAllAudio();
     this.currentReadingIndex = i;
     this.currentChunkIndex = 0;
     this.showCombinedReading = false;
+    this.hasSelectedReadingChunk = false;
 
     document.querySelectorAll('#reading-buttons button').forEach(b => {
-      const active = parseInt(b.dataset.readingIdx, 10) === i;
+      const active = markSelected && parseInt(b.dataset.readingIdx, 10) === i;
       b.classList.toggle('active', active);
       b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
@@ -779,14 +784,16 @@ const App = {
       item.chunks.forEach((c, idx) => {
         const pill = document.createElement('button');
         pill.type = 'button';
-        pill.className = `reading-chunk-pill ${!this.showCombinedReading && idx === this.currentChunkIndex ? 'active' : ''}`;
+        const chunkActive = this.hasSelectedReadingChunk && !this.showCombinedReading && idx === this.currentChunkIndex;
+        pill.className = `reading-chunk-pill ${chunkActive ? 'active' : ''}`;
         pill.textContent = String(idx + 1);
         pill.setAttribute('aria-label', `${item.title} ${c.label}`);
-        pill.setAttribute('aria-pressed', !this.showCombinedReading && idx === this.currentChunkIndex ? 'true' : 'false');
+        pill.setAttribute('aria-pressed', chunkActive ? 'true' : 'false');
         pill.onclick = () => {
           AudioMaster.stopAllAudio();
           AudioMaster.playPop();
           this.showCombinedReading = false;
+          this.hasSelectedReadingChunk = true;
           this.currentChunkIndex = idx;
           this.renderCurrentReading();
         };
